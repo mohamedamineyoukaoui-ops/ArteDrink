@@ -1,0 +1,16 @@
+# Données et résultats confidentiels
+data/
+results/
+*.csv
+*.parquet
+
+# Poids des modèles
+*.ckpt
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Fichiers temporaires Office
+~$*
