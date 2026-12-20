@@ -54,6 +54,7 @@ L'application fonctionne sur le poste local, sans envoi de statistiques d'usage.
 | `src/clean.py`, `src/panel.py` | Nettoyage, panel client × marque × semaine, épisodes de promotion |
 | `src/impact.py`, `src/decision.py` | Revenu net incrémental, intervalles, **test 1** (changement de référence) |
 | `src/baseline.py`, `src/valeur_promo.py` | **Test 2** (modèles face aux règles simples), classement des promotions |
+| `src/exporter_modeles.py` | Enregistrement des modèles LightGBM |
 | `src/recommandation.py` | Décision finale par segment |
 | `src/stabilite.py`, `src/audit_*.py`, `src/postes_fragiles.py` | Analyses de sensibilité |
 | `src/kpi.py` | Dictionnaire des KPI |
@@ -76,9 +77,23 @@ L'application fonctionne sur le poste local, sans envoi de statistiques d'usage.
 - **Mars 2018** : mois incomplet, exclu des mesures d'impact.
 - **Ramadan et Aïd** : dates issues de `calendar_events.csv`.
 
+## Modèles
+
+Tous les modèles utilisés sont dans `modeles/`.
+
+| Fichier | Rôle | Code |
+|---|---|---|
+| `lightgbm_reference.txt` | Ventes attendues sans promotion | `src/baseline.py` |
+| `lightgbm_reference_si_achat.txt` | Ventes attendues sans promotion, si le client achète | `src/baseline.py` |
+| `lightgbm_reference_mediane.txt` | Même prévision, en médiane | `src/baseline.py` |
+| `lightgbm_valeur_promo_moyenne.txt`, `lightgbm_valeur_promo_mediane.txt` | Classement des prochaines promotions | `src/valeur_promo.py` |
+| `tabpfn-v2-regressor.ckpt` | TabPFN v2 préentraîné par Prior Labs | `src/tabpfn_reference.py`, `src/valeur_promo.py` |
+
+Les modèles LightGBM sont entraînés sur 2015-2016 et testés sur 2017. `run_all.py` les réentraîne à chaque exécution ; `python src/exporter_modeles.py` met à jour les fichiers. TabPFN n'est pas réentraîné : il lit les exemples de 2015-2016 au moment de prédire.
+
 ## TabPFN (facultatif)
 
-Les résultats TabPFN de la slide 10 demandent un environnement séparé (`tabpfn==2.2.1`, GPU compatible) et le fichier de poids [`tabpfn-v2-regressor.ckpt`](https://huggingface.co/Prior-Labs/TabPFN-v2-reg) dans `modeles/`. Après une première exécution de `run_all.py` :
+Les résultats TabPFN de la slide 10 demandent un environnement séparé (`tabpfn==2.2.1`, GPU compatible). Le fichier de poids, publié par [Prior Labs](https://huggingface.co/Prior-Labs/TabPFN-v2-reg), est fourni dans `modeles/`. Après une première exécution de `run_all.py` :
 
 ```
 python src/tabpfn_reference.py

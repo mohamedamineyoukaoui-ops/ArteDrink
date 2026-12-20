@@ -4,9 +4,6 @@ results/
 *.csv
 *.parquet
 
-# Poids des modèles
-*.ckpt
-
 # Python
 .venv/
 __pycache__/
